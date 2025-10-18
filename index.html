@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Directory</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f0f0f0; }
+    input, select, button { padding: 8px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>👩‍💼 Employee Directory</h1>
+
+  <div>
+    <input id="search" type="text" placeholder="Search by name" />
+    <button onclick="searchEmployee()">🔍 Search</button>
+
+    <select id="sort_by">
+      <option value="name">Name</option>
+      <option value="department">Department</option>
+      <option value="salary">Salary</option>
+      <option value="position">Position</option>
+    </select>
+
+    <select id="order">
+      <option value="asc">Ascending</option>
+      <option value="desc">Descending</option>
+    </select>
+
+    <button onclick="sortEmployees()">↕️ Sort</button>
+
+    <button onclick="loadEmployees()">🔄 Refresh</button>
+  </div>
+
+  <table id="employeeTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Position</th><th>Salary</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const baseURL = "http://127.0.0.1:8000";
+
+    async function loadEmployees() {
+      const res = await fetch(`${baseURL}/view`);
+      const data = await res.json();
+      displayEmployees(Object.values(data));
+    }
+
+    async function searchEmployee() {
+      const name = document.getElementById("search").value;
+      if (!name) {
+        alert("Please enter a name to search");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${baseURL}/employees/search?name=${name}`);
+        if (!res.ok) throw new Error("No employee found");
+        const data = await res.json();
+        displayEmployees(data);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function sortEmployees() {
+      const sortBy = document.getElementById("sort_by").value;
+      const order = document.getElementById("order").value;
+      const res = await fetch(`${baseURL}/view/sort?sort_by=${sortBy}&order=${order}`);
+      const data = await res.json();
+      displayEmployees(Object.values(data));
+    }
+
+    function displayEmployees(employees) {
+      const tbody = document.querySelector("#employeeTable tbody");
+      tbody.innerHTML = "";
+      employees.forEach((emp) => {
+        const row = `<tr>
+          <td>${emp.id}</td>
+          <td>${emp.name}</td>
+          <td>${emp.email}</td>
+          <td>${emp.department}</td>
+          <td>${emp.position}</td>
+          <td>${emp.salary}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    loadEmployees(); // load employees on page load
+  </script>
+</body>
+</html>

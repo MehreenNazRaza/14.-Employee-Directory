@@ -1,0 +1,5 @@
+{"employee1": {"id": "E001", "name": "Ali", "email": "ali@example.com", "department": "HR", "position": "Manager", "salary": 800000.0},
+ "employee2": {"id": "E002", "name": "Bilal Sheikh", "email": "bilal.sheikh@example.com", "department": "Finance", "position": "Accountant", "salary": 80000 }, 
+ "employee3": {"id": "E003", "name": "Hassan Raza", "email": "hassan.raza@example.com", "department": "HR", "position": "HR Manager", "salary": 65000}, 
+ "employee4": {"id": "E004", "name": "Sara ", "email": "sara@example.com", "department": "Marketing", "position": "Marketing Executive", "salary": 70000}, 
+ "employee5": {"id": "E005", "name": "Rubab", "email": "rubab@example.com", "department": "Design", "position": "Manager", "salary": 80000}}
